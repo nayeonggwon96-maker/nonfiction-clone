@@ -668,17 +668,3 @@ footerBoxes.forEach((box, index) => {
         box.classList.toggle('open');
     });
 });
-
-// 스크롤 시 헤더 상단 고정
-(function () {
-    const header = document.querySelector('.header');
-    const banner = document.querySelector('.event-banner');
-    if (!header) return;
-    function onScroll() {
-        const limit = banner ? banner.offsetHeight : 0;
-        header.classList.toggle('scrolled', window.scrollY > limit);
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-})();
