@@ -35,22 +35,21 @@
     z-index: 100;
 
     background-color: transparent;
-    transition: background-color 0.3s ease, top 0.2s ease, box-shadow 0.3s ease;
+    transition: background-color 0.3s ease, top 0.2s ease;
 }
 
-/* 스크롤 시 상단 고정 + 흰 배경 */
+/* 스크롤 시 상단 고정 (배경 투명) */
 .header.scrolled {
     top: 0;
-    background-color: #ffffff;
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
 }
 
-.header.scrolled .menu a {
+/* 히어로를 지나 밝은 배경 위에 있을 때 글자/아이콘 검정 */
+.header.on-light .menu a {
     color: #000000;
 }
 
-.header.scrolled .logo img,
-.header.scrolled .header-icons img {
+.header.on-light .logo img,
+.header.on-light .header-icons img {
     filter: none;
 }
 

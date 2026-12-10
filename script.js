@@ -677,7 +677,11 @@ footerBoxes.forEach((box, index) => {
     function onScroll() {
         const limit = banner ? banner.offsetHeight : 0;
         header.classList.toggle('scrolled', window.scrollY > limit);
+        const hero = document.querySelector('.hero');
+        const heroBottom = hero ? hero.getBoundingClientRect().bottom : 0;
+        header.classList.toggle('on-light', heroBottom <= header.offsetHeight);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     onScroll();
 })();
