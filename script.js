@@ -668,3 +668,25 @@ footerBoxes.forEach((box, index) => {
         box.classList.toggle('open');
     });
 });
+
+// 스크롤 시 헤더 따라오기 + 맨 위로 버튼
+(function () {
+    const header = document.querySelector('.header');
+    const banner = document.querySelector('.event-banner');
+    const topBtn = document.querySelector('.top-btn');
+
+    function onScroll() {
+        const y = window.scrollY;
+        if (header) header.classList.toggle('scrolled', y > (banner ? banner.offsetHeight : 0));
+        if (topBtn) topBtn.classList.toggle('show', y > 400);
+    }
+
+    if (topBtn) {
+        topBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+})();
