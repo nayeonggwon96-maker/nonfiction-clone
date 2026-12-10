@@ -38,18 +38,20 @@
     transition: background-color 0.3s ease, top 0.2s ease;
 }
 
-/* 스크롤 시 상단 고정 (배경 투명) */
+/* 스크롤 시 상단 고정 + 반투명 흐림 배경 */
 .header.scrolled {
     top: 0;
+    background-color: rgba(255, 255, 255, 0.55);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
 }
 
-/* 히어로를 지나 밝은 배경 위에 있을 때 글자/아이콘 검정 */
-.header.on-light .menu a {
+.header.scrolled .menu a {
     color: #000000;
 }
 
-.header.on-light .logo img,
-.header.on-light .header-icons img {
+.header.scrolled .logo img,
+.header.scrolled .header-icons img {
     filter: none;
 }
 
